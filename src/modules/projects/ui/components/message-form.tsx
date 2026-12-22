@@ -58,8 +58,8 @@ export const MessageForm = ({ projectId }: Props) => {
     },
   }));
   
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    await createMessage.mutateAsync({
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    createMessage.mutate({
       value: values.value,
       projectId,
     });
@@ -81,8 +81,8 @@ export const MessageForm = ({ projectId }: Props) => {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         className={cn(
-          "relative border p-4 pt-1 rounded-xl bg-sidebar dark:bg-sidebar transition-all",
-          isFocused && "shadow-xs",
+          "relative border p-4 pt-1 rounded-xl bg-sidebar/90 backdrop-blur-sm transition-all duration-200",
+          isFocused && "border-primary/50 ring-2 ring-primary/15 shadow-sm",
           showUsage && "rounded-t-none",
         )}
       >

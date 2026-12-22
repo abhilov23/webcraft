@@ -21,10 +21,17 @@ const Page = () => {
             className="hidden md:block"
           />
         </div>
-        <h1 className="text-xl md:text-3xl font-bold text-center">Pricing</h1>
-        <p className="text-muted-foreground text-center text-sm md:text-base">
-          Choose the plan that fits your needs
-        </p>
+        <div className="space-y-2 text-center">
+          <p className="text-xs font-medium tracking-widest text-primary uppercase">
+            Simple Pricing
+          </p>
+          <h1 className="text-2xl md:text-4xl font-semibold tracking-tight">
+            Choose the plan that fits your needs
+          </h1>
+          <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto">
+            Start building for free and upgrade whenever you need more AI generations.
+          </p>
+        </div>
         <PricingTable
           appearance={{
             baseTheme: currentTheme === "dark" ? dark : undefined,

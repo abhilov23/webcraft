@@ -13,12 +13,12 @@ interface UserMessageProps {
 const UserMessage = ({ content }: UserMessageProps) => {
   return (
     <div className="flex justify-end pb-4 pr-2 pl-10">
-      <Card className="rounded-lg bg-muted p-3 shadow-none border-none max-w-[80%] break-words">
+      <Card className="rounded-2xl rounded-tr-sm bg-muted/80 px-4 py-2.5 text-sm leading-relaxed shadow-none border border-border/60 max-w-[85%] break-words">
         {content}
       </Card>
     </div>
   );
-}
+};
 
 interface FragmentCardProps {
   fragment: Fragment;
@@ -34,20 +34,25 @@ const FragmentCard = ({
   return (
     <button
       className={cn(
-        "flex items-start text-start gap-2 border rounded-lg bg-muted w-fit p-3 hover:bg-secondary transition-colors",
-        isActiveFragment && 
-          "bg-primary text-primary-foreground border-primary hover:bg-primary",
+        "group/card flex items-start text-start gap-2.5 border rounded-xl bg-muted/70 w-fit p-3 hover:bg-accent/80 hover:border-primary/30 transition-all duration-200",
+        isActiveFragment &&
+          "bg-primary text-primary-foreground border-primary shadow-[0_4px_20px_-6px_rgba(136,77,239,0.55)] hover:bg-primary/95 hover:border-primary",
       )}
       onClick={() => onFragmentClick(fragment)}
     >
-      <Code2Icon className="size-4 mt-0.5" />
+      <Code2Icon className="size-4 mt-0.5 shrink-0" />
       <div className="flex flex-col flex-1">
         <span className="text-sm font-medium line-clamp-1">
           {fragment.title}
         </span>
-        <span className="text-sm">Preview</span>
+        <span className={cn(
+          "text-xs",
+          isActiveFragment ? "text-primary-foreground/80" : "text-muted-foreground",
+        )}>
+          Preview
+        </span>
       </div>
-      <div className="flex items-center justify-center mt-0.5">
+      <div className="flex items-center justify-center mt-0.5 transition-transform duration-200 group-hover/card:translate-x-0.5">
         <ChevronRightIcon className="size-4" />
       </div>
     </button>
@@ -89,8 +94,12 @@ const AssistantMessage = ({
           {format(createdAt, "HH:mm 'on' MMM dd, yyyy")}
         </span>
       </div>
-      <div className="pl-8.5 flex flex-col gap-y-4">
-        <span>{content}</span>
+      <div className="pl-8.5 flex flex-col gap-y-3 text-sm leading-relaxed">
+        <span className={cn(
+          type === "ERROR" && "rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-destructive",
+        )}>
+          {content}
+        </span>
         {fragment && type === "RESULT" && (
           <FragmentCard
             fragment={fragment}

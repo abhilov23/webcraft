@@ -2,7 +2,6 @@
 
 import { z } from "zod";
 import { toast } from "sonner";
-import { useState } from "react";
 import { useClerk } from "@clerk/nextjs";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
@@ -19,10 +18,11 @@ import { Form, FormField } from "@/components/ui/form";
 import { PROJECT_TEMPLATES } from "../../constants";
 
 const formSchema = z.object({
-  value: z.string()
+  value: z
+    .string()
     .min(1, { message: "Value is required" })
     .max(10000, { message: "Value is too long" }),
-})
+});
 
 export const ProjectForm = () => {
   const router = useRouter();
@@ -35,32 +35,30 @@ export const ProjectForm = () => {
       value: "",
     },
   });
-  
-  const createProject = useMutation(trpc.projects.create.mutationOptions({
-    onSuccess: (data) => {
-      queryClient.invalidateQueries(
-        trpc.projects.getMany.queryOptions(),
-      );
-      queryClient.invalidateQueries(
-        trpc.usage.status.queryOptions(),
-      );
-      router.push(`/projects/${data.id}`);
-    },
-    onError: (error) => {
-      toast.error(error.message);
-      
-      if (error.data?.code === "UNAUTHORIZED") {
-        clerk.openSignIn();
-      }
 
-      if (error.data?.code === "TOO_MANY_REQUESTS") {
-        router.push("/pricing");
-      }
-    },
-  }));
-  
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    await createProject.mutateAsync({
+  const createProject = useMutation(
+    trpc.projects.create.mutationOptions({
+      onSuccess: (data) => {
+        queryClient.invalidateQueries(trpc.projects.getMany.queryOptions());
+        queryClient.invalidateQueries(trpc.usage.status.queryOptions());
+        router.push(`/projects/${data.id}`);
+      },
+      onError: (error) => {
+        toast.error(error.message);
+
+        if (error.data?.code === "UNAUTHORIZED") {
+          clerk.openSignIn();
+        }
+
+        if (error.data?.code === "TOO_MANY_REQUESTS") {
+          router.push("/pricing");
+        }
+      },
+    }),
+  );
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    createProject.mutate({
       value: values.value,
     });
   };
@@ -72,76 +70,103 @@ export const ProjectForm = () => {
       shouldTouch: true,
     });
   };
-  
-  const [isFocused, setIsFocused] = useState(false);
+
   const isPending = createProject.isPending;
   const isButtonDisabled = isPending || !form.formState.isValid;
 
   return (
     <Form {...form}>
-      <section className="space-y-6">
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className={cn(
-            "relative border p-4 pt-1 rounded-xl bg-sidebar dark:bg-sidebar transition-all",
-            isFocused && "shadow-xs",
-          )}
-        >
-          <FormField
-            control={form.control}
-            name="value"
-            render={({ field }) => (
-              <TextareaAutosize
-                {...field}
-                disabled={isPending}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                minRows={2}
-                maxRows={8}
-                className="pt-4 resize-none border-none w-full outline-none bg-transparent"
-                placeholder="What would you like to build?"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-                    e.preventDefault();
-                    form.handleSubmit(onSubmit)(e);
-                  }
-                }}
-              />
-            )}
+      <section className="space-y-5">
+        {/* Main prompt input */}
+        <div className="group relative">
+          {/* Glow — same exact radius/shape as the form */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-[30px] shadow-[0_0_6px_rgba(255,255,255,0.70),0_0_14px_rgba(225,232,255,0.45),0_0_24px_rgba(200,210,255,0.22)] transition-shadow duration-500 group-hover:shadow-[0_0_10px_rgba(255,255,255,0.82),0_0_22px_rgba(216,204,255,0.55),0_0_38px_rgba(167,139,250,0.28)] group-focus-within:shadow-[0_0_12px_rgba(255,255,255,0.9),0_0_26px_rgba(196,181,253,0.65),0_0_46px_rgba(139,92,246,0.35)]"
           />
-          <div className="flex gap-x-2 items-end justify-between pt-2">
-            <div className="text-[10px] text-muted-foreground font-mono">
-              <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
-                <span>&#8984;</span>Enter
-              </kbd>
-              &nbsp;to submit
+
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="relative flex min-h-[118px] w-full flex-col overflow-hidden rounded-[30px] border-[3px] border-white/75 bg-[#7180b0]/16 backdrop-blur-[18px] transition-all duration-300 group-focus-within:border-white/90 group-focus-within:bg-[#7180b0]/22"
+          >
+            {/* Interior rim — thin bright white glow along the inner edge of the border */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-[2.5px] rounded-[calc(30px-2.5px)] border-2 border-white/95 blur-[2px] sm:blur-[3px] [transform:translateZ(0)]"
+            />
+
+            <div className="relative z-10 flex min-h-[112px] flex-col px-5 py-4 sm:px-6">
+              <FormField
+                control={form.control}
+                name="value"
+                render={({ field }) => (
+                  <TextareaAutosize
+                    {...field}
+                    disabled={isPending}
+                    minRows={1}
+                    maxRows={10}
+                    placeholder="Ask Vibe to build..."
+                    className="w-full flex-1 resize-none bg-transparent text-[15px] font-light leading-relaxed text-white/95 outline-none placeholder:text-white/65 sm:text-[16px]"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                        e.preventDefault();
+                        form.handleSubmit(onSubmit)(e);
+                      }
+                    }}
+                  />
+                )}
+              />
+
+              <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+                <div className="flex min-w-0 items-center gap-2 text-[11px] font-light text-white/55">
+                  <kbd className="inline-flex h-5 items-center gap-0.5 rounded-md border border-white/25 bg-white/[0.08] px-1.5 font-sans text-[10px] text-white/70">
+                    <span>⌘</span>
+                    Enter
+                  </kbd>
+
+                  <span>to submit</span>
+                  <span className="text-white/30">·</span>
+
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="text-[10px] text-white/75">✦</span>
+                    Powered by AI
+                  </span>
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isButtonDisabled}
+                  className={cn(
+                    "size-9 shrink-0 rounded-full border backdrop-blur-md transition-all duration-300 sm:size-10",
+                    isButtonDisabled
+                      ? "border-white/15 bg-white/[0.05] text-white/25"
+                      : "border-white/40 bg-white/[0.12] text-white shadow-[0_0_10px_rgba(235,240,255,0.28)] hover:border-white/60 hover:bg-white/[0.18]",
+                  )}
+                >
+                  {isPending ? (
+                    <Loader2Icon className="size-4 animate-spin" />
+                  ) : (
+                    <ArrowUpIcon className="size-4" />
+                  )}
+                </Button>
+              </div>
             </div>
-            <Button
-              disabled={isButtonDisabled}
-              className={cn(
-                "size-8 rounded-full",
-                isButtonDisabled && "bg-muted-foreground border"
-              )}
-            >
-              {isPending ? (
-                <Loader2Icon className="size-4 animate-spin" />
-              ) : (
-                <ArrowUpIcon />
-              )}
-            </Button>
-          </div>
-        </form>
-        <div className="flex-wrap justify-center gap-2 hidden md:flex max-w-3xl">
+          </form>
+        </div>
+
+        {/* Suggestions */}
+        <div className="flex flex-wrap mt-10 items-center justify-center gap-2 pt-1">
           {PROJECT_TEMPLATES.map((template) => (
-            <Button 
+            <button
               key={template.title}
-              variant="outline"
-              size="sm"
-              className="bg-white dark:bg-sidebar"
+              type="button"
               onClick={() => onSelect(template.prompt)}
+              className="group relative rounded-full p-px bg-gradient-to-r from-white/15 via-violet-200/15 to-pink-200/15 transition-all duration-300 hover:from-white/25 hover:via-violet-200/30 hover:to-pink-200/25"
             >
-              {template.emoji} {template.title}
-            </Button>
+              <span className="relative block rounded-full bg-[#17204a]/55 px-4 py-1.5 text-[12px] font-light tracking-wide text-white/60 backdrop-blur-xl transition-all duration-300 group-hover:bg-[#202a59]/65 group-hover:text-white/90">
+                {template.title.replace("Build a ", "").replace("Build an ", "")}
+              </span>
+            </button>
           ))}
         </div>
       </section>

@@ -40,13 +40,19 @@ export const ProjectView = ({ projectId }: Props) => {
           minSize={20}
           className="flex flex-col min-h-0"
         >
-          <ErrorBoundary fallback={<p>Project header error</p>}>
-            <Suspense fallback={<p>Loading project...</p>}>
+          <ErrorBoundary fallback={<p className="p-3 text-sm text-destructive">Project header error</p>}>
+            <Suspense fallback={<div className="h-[49px] border-b px-3 flex items-center"><div className="h-5 w-32 rounded-md bg-muted animate-pulse" /></div>}>
               <ProjectHeader projectId={projectId} />
             </Suspense>
           </ErrorBoundary>
-          <ErrorBoundary fallback={<p>Messages container error</p>}>
-            <Suspense fallback={<p>Loading messages...</p>}>
+          <ErrorBoundary fallback={<p className="p-4 text-sm text-destructive">Messages container error</p>}>
+            <Suspense fallback={
+              <div className="flex-1 p-4 space-y-4">
+                <div className="h-12 w-3/4 ml-auto rounded-2xl bg-muted animate-pulse" />
+                <div className="h-16 w-4/5 rounded-2xl bg-muted/70 animate-pulse" />
+                <div className="h-10 w-2/3 ml-auto rounded-2xl bg-muted animate-pulse" />
+              </div>
+            }>
               <MessagesContainer
                 projectId={projectId}
                 activeFragment={activeFragment}
@@ -66,7 +72,7 @@ export const ProjectView = ({ projectId }: Props) => {
             value={tabState}
             onValueChange={(value) => setTabState(value as "preview" | "code")}
           >
-            <div className="w-full flex items-center p-2 border-b gap-x-2">
+            <div className="w-full flex items-center p-2 border-b bg-sidebar/60 backdrop-blur-sm gap-x-2">
               <TabsList className="h-8 p-0 border rounded-md">
                 <TabsTrigger value="preview" className="rounded-md">
                   <EyeIcon /> <span>Demo</span>
@@ -86,14 +92,40 @@ export const ProjectView = ({ projectId }: Props) => {
                 <UserControl />
               </div>
             </div>
-            <TabsContent value="preview">
-              {!!activeFragment && <FragmentWeb data={activeFragment} />}
+            <TabsContent value="preview" className="min-h-0">
+              {activeFragment ? (
+                <FragmentWeb data={activeFragment} />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
+                  <div className="flex size-12 items-center justify-center rounded-2xl border bg-muted/60 text-muted-foreground">
+                    <EyeIcon className="size-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-sm font-medium text-foreground">No preview yet</p>
+                    <p className="text-xs text-muted-foreground max-w-xs">
+                      Send a prompt in the chat or click a generated fragment to preview your app here.
+                    </p>
+                  </div>
+                </div>
+              )}
             </TabsContent>
             <TabsContent value="code" className="min-h-0">
-              {!!activeFragment?.files && (
+              {activeFragment?.files ? (
                 <FileExplorer
                   files={activeFragment.files as { [path: string]: string }}
                 />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
+                  <div className="flex size-12 items-center justify-center rounded-2xl border bg-muted/60 text-muted-foreground">
+                    <CodeIcon className="size-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-sm font-medium text-foreground">No code generated yet</p>
+                    <p className="text-xs text-muted-foreground max-w-xs">
+                      Select a generated fragment to browse its files and source code.
+                    </p>
+                  </div>
+                </div>
               )}
             </TabsContent>
           </Tabs>

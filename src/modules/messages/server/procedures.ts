@@ -56,6 +56,7 @@ export const messagesRouter = createTRPCRouter({
         await consumeCredits();
       } catch (error) {
         if (error instanceof Error) {
+          console.error("Failed to consume credits:", error);
           throw new TRPCError({ code: "BAD_REQUEST", message: "Something went wrong" });
         } else {
           throw new TRPCError({

@@ -25,8 +25,13 @@ const ShimmerMessages = () => {
   }, [messages.length]);
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-base text-muted-foreground animate-pulse">
+    <div className="flex items-center gap-2.5">
+      <span className="inline-flex items-center gap-1" aria-hidden>
+        <span className="size-1.5 rounded-full bg-violet-400 animate-bounce [animation-delay:-0.3s]" />
+        <span className="size-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.15s]" />
+        <span className="size-1.5 rounded-full bg-fuchsia-400 animate-bounce" />
+      </span>
+      <span className="text-sm font-medium bg-gradient-to-r from-violet-500 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent animate-pulse">
         {messages[currentMessageIndex]}
       </span>
     </div>
