@@ -10,10 +10,6 @@ AI-powered web application development platform that lets you create full Next.j
 
 [![Watch the demo on YouTube](https://img.youtube.com/vi/9mvOCn79Zfs/maxresdefault.jpg)](https://youtu.be/9mvOCn79Zfs)
 
-### Preview
-
-![Vibe Landing Page](./public/preview.jpg)
-
 ## Features
 
 - 🤖 **AI Code Generation** — Conversational development with AI agents powered by Inngest agent-kit
