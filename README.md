@@ -17,7 +17,7 @@ AI-powered web application development platform that lets you create full Next.j
 - 🔄 **Live Preview & Code View** — Split-pane resizable interface with Demo and Code tabs
 - 📁 **File Explorer** — Browse generated files with a tree view and syntax highlighting (Prism.js)
 - 💬 **Conversational UI** — Message history with automatic fragment selection and loading states
-- 🎯 **Credit-based Usage** — Rate-limited credits (10 free / 100 pro) with 30-day reset window
+- 🎯 **Credit-based Usage** — Rate-limited credits (5 free / 100 pro) with 30-day reset window
 - 💳 **Subscription Management** — Pro plan via Clerk PricingTable with tiered credit allocation
 - 🔐 **Authentication** — Clerk-powered sign-in/sign-up with route protection
 - ⚙️ **Background Processing** — Inngest orchestrates AI agent jobs asynchronously
@@ -151,7 +151,7 @@ The agent is **model-agnostic** — configure any OpenAI-compatible provider via
 
 ### Credit & Usage System
 
-- **Free tier**: 10 credits per 30 days
+- **Free tier**: 5 credits per 30 days
 - **Pro tier**: 100 credits per 30 days (via Clerk subscriptions)
 - Each message sent to the AI agent consumes 1 credit
 - Rate limiting is enforced via `rate-limiter-flexible` with Prisma storage
