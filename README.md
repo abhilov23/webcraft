@@ -1,7 +1,18 @@
 <img width="2800" height="560" alt="webcraft-hero-banner (1)" src="https://github.com/user-attachments/assets/b145b13c-ee50-4716-a84b-5db7363430a5" />
 
+# Vibe
 
 AI-powered web application development platform that lets you create full Next.js applications by chatting with AI agents in real-time E2B sandboxes.
+
+**[Live Demo](https://webcraft.abhilov.me)** · **[Watch Video Demo](https://youtu.be/9mvOCn79Zfs)**
+
+## Demo
+
+[![Watch the demo on YouTube](https://img.youtube.com/vi/9mvOCn79Zfs/maxresdefault.jpg)](https://youtu.be/9mvOCn79Zfs)
+
+### Preview
+
+![Vibe Landing Page](./public/preview.jpg)
 
 ## Features
 
@@ -10,19 +21,19 @@ AI-powered web application development platform that lets you create full Next.j
 - 🔄 **Live Preview & Code View** — Split-pane resizable interface with Demo and Code tabs
 - 📁 **File Explorer** — Browse generated files with a tree view and syntax highlighting (Prism.js)
 - 💬 **Conversational UI** — Message history with automatic fragment selection and loading states
-- 🎯 **Credit-based Usage** — Rate-limited credits (2 free / 100 pro) with 30-day reset window
+- 🎯 **Credit-based Usage** — Rate-limited credits (10 free / 100 pro) with 30-day reset window
 - 💳 **Subscription Management** — Pro plan via Clerk PricingTable with tiered credit allocation
 - 🔐 **Authentication** — Clerk-powered sign-in/sign-up with route protection
 - ⚙️ **Background Processing** — Inngest orchestrates AI agent jobs asynchronously
 - 🌓 **Theme Support** — Light, dark, and system themes via next-themes
-- 🚀 **Project Templates** — Quick-start prompts for common apps (Netflix, Dashboard, Kanban, etc.
+- 🚀 **Project Templates** — Quick-start prompts for common apps (Netflix, Dashboard, Kanban, etc.)
 
 
 ## Tech Stack
 
 | Category | Technology |
 |----------|-----------|
-| **Framework** | Next.js 15.3 (Turbopack) + React 19 |
+| **Framework** | Next.js 15.5 (Turbopack) + React 19 |
 | **Language** | TypeScript |
 | **Styling** | Tailwind CSS v4 + tw-animate-css |
 | **UI Components** | Shadcn/ui (New York style) + Radix UI |
@@ -144,7 +155,7 @@ The agent is **model-agnostic** — configure any OpenAI-compatible provider via
 
 ### Credit & Usage System
 
-- **Free tier**: 2 credits per 30 days
+- **Free tier**: 10 credits per 30 days
 - **Pro tier**: 100 credits per 30 days (via Clerk subscriptions)
 - Each message sent to the AI agent consumes 1 credit
 - Rate limiting is enforced via `rate-limiter-flexible` with Prisma storage
@@ -208,8 +219,10 @@ Inngest dev server runs on port 8288 by default (`INNGEST_DEV=1`).
 DATABASE_URL="postgresql://user:password@localhost:5432/vibe"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 
-# Inngest (dev mode enables local dev server)
+# Inngest (dev mode enables local dev server; use INNGEST_DEV=0 + Cloud keys in production)
 INNGEST_DEV=1
+# INNGEST_EVENT_KEY=""
+# INNGEST_SIGNING_KEY=""
 
 # AI Model (OpenAI-compatible API)
 LINKAPI_KEY="sk-..."       # Your API key (OpenAI, Anthropic, Grok, etc.)
